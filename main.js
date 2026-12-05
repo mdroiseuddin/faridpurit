@@ -590,64 +590,69 @@
       revModal.addEventListener('click', function (e) { if (e.target === revModal) revModal.classList.remove('open'); });
     }
 
-    // P3. Curved Arc Auto-Sliding Student Showcase (Smooth Slide + Pause + Swipe)
+    // P3. True Circular Wheel Auto-Loop Student Showcase (360° Smooth Rotation + Pause)
     var arcStage = document.getElementById('fitArcStage');
-    if (arcStage && !arcStage.dataset.arcInit) {
-      arcStage.dataset.arcInit = '1';
-      var arcCards = Array.from(arcStage.querySelectorAll('.fit-arc-card'));
-      var arcCaption = document.getElementById('fitArcCaption');
-      var arcNameEl = document.getElementById('fitArcName');
-      var arcRoleEl = document.getElementById('fitArcRole');
-      var arcDotsWrap = document.getElementById('fitArcDots');
-      var totalArc = arcCards.length;
+    var arcWheel = document.getElementById('fitArcWheel');
+    if (arcStage && arcWheel && !arcStage.dataset.wheelInit) {
+      arcStage.dataset.wheelInit = '1';
+      var baseCards = Array.from(arcWheel.querySelectorAll('.fit-arc-card'));
+      var uniqueCount = baseCards.length;
 
-      if (totalArc >= 5) {
-        var activeIdx = 0;
-        var lastDir = 1; // 1 = forward, -1 = backward
-        var arcTimer = null;
+      if (uniqueCount >= 5) {
+        // Clone once to form a seamless 360° circular ring (18 cards × 20° = 360°)
+        baseCards.forEach(function (orig) {
+          var clone = orig.cloneNode(true);
+          clone.classList.remove('is-active');
+          clone.setAttribute('aria-hidden', 'true');
+          arcWheel.appendChild(clone);
+        });
+
+        var allCards = Array.from(arcWheel.querySelectorAll('.fit-arc-card'));
+        var totalSlots = allCards.length;
+        var stepAngle = 360 / totalSlots; // 20deg per card
+
+        allCards.forEach(function (card, idx) {
+          card.style.setProperty('--angle', (idx * stepAngle) + 'deg');
+        });
+
+        var arcCaption = document.getElementById('fitArcCaption');
+        var arcNameEl = document.getElementById('fitArcName');
+        var arcRoleEl = document.getElementById('fitArcRole');
+        var arcDotsWrap = document.getElementById('fitArcDots');
+
+        var stepCount = 0; // Increments continuously for endless circular rotation
+        var wheelTimer = null;
         var arcDots = [];
 
-        // Build minimal indicator dots
         if (arcDotsWrap) {
           arcDotsWrap.innerHTML = '';
-          arcCards.forEach(function (card, idx) {
+          baseCards.forEach(function (card, idx) {
             var dot = document.createElement('button');
             dot.type = 'button';
             dot.className = 'fit-arc-dot' + (idx === 0 ? ' active' : '');
             dot.setAttribute('aria-label', card.getAttribute('data-name') || ('Student ' + (idx + 1)));
             dot.addEventListener('click', function () {
-              goToArc(idx, idx >= activeIdx ? 1 : -1);
-              restartArcTimer();
+              jumpToStudent(idx);
+              restartWheelTimer();
             });
             arcDotsWrap.appendChild(dot);
             arcDots.push(dot);
           });
         }
 
-        function updateArcPositions(animateCaption) {
-          var half = Math.floor(totalArc / 2);
-          arcCards.forEach(function (card, i) {
-            var diff = (i - activeIdx + totalArc) % totalArc;
-            if (diff > half) diff -= totalArc;
+        function updateWheel(animateCaption) {
+          arcWheel.style.transform = 'rotate(' + (-stepCount * stepAngle) + 'deg)';
+          var activeSlot = ((stepCount % totalSlots) + totalSlots) % totalSlots;
+          var activeUnique = activeSlot % uniqueCount;
 
-            var slot = 'park-right';
-            if (diff === 0) slot = '0';
-            else if (diff === -1) slot = '-1';
-            else if (diff === 1) slot = '1';
-            else if (diff === -2) slot = '-2';
-            else if (diff === 2) slot = '2';
-            else if (diff === -3) slot = 'out-left';
-            else if (diff === 3) slot = 'out-right';
-            else slot = lastDir >= 0 ? 'park-right' : 'park-left';
-
-            card.setAttribute('data-slot', slot);
+          allCards.forEach(function (card, i) {
+            card.classList.toggle('is-active', i === activeSlot);
+          });
+          arcDots.forEach(function (d, i) {
+            d.classList.toggle('active', i === activeUnique);
           });
 
-          arcDots.forEach(function (d, idx) {
-            d.classList.toggle('active', idx === activeIdx);
-          });
-
-          var currentCard = arcCards[activeIdx];
+          var currentCard = allCards[activeSlot];
           var nextName = currentCard.getAttribute('data-name') || '';
           var nextRole = currentCard.getAttribute('data-role') || '';
 
@@ -657,67 +662,74 @@
               arcNameEl.textContent = nextName;
               arcRoleEl.textContent = nextRole;
               arcCaption.classList.remove('is-fading');
-            }, 190);
+            }, 200);
           } else if (arcNameEl && arcRoleEl) {
             arcNameEl.textContent = nextName;
             arcRoleEl.textContent = nextRole;
           }
         }
 
-        function goToArc(nextIdx, dir) {
-          lastDir = dir || 1;
-          activeIdx = (nextIdx + totalArc) % totalArc;
-          updateArcPositions(true);
+        function jumpToStudent(targetUniqueIdx) {
+          var curUnique = (((stepCount % uniqueCount) + uniqueCount) % uniqueCount);
+          var diff = targetUniqueIdx - curUnique;
+          if (diff > uniqueCount / 2) diff -= uniqueCount;
+          if (diff < -uniqueCount / 2) diff += uniqueCount;
+          if (diff !== 0) {
+            stepCount += diff;
+            updateWheel(true);
+          }
         }
 
-        function startArcTimer() {
-          if (arcTimer) clearInterval(arcTimer);
-          // Smooth 0.78s glide + ~2.4s comfortable reading pause on center profile
-          arcTimer = setInterval(function () {
-            goToArc(activeIdx + 1, 1);
-          }, 3200);
+        function startWheelTimer() {
+          if (wheelTimer) clearInterval(wheelTimer);
+          wheelTimer = setInterval(function () {
+            stepCount += 1;
+            updateWheel(true);
+          }, 2800); // 0.85s smooth circular spin + ~2s pause to read name & role
         }
 
-        function stopArcTimer() {
-          if (arcTimer) { clearInterval(arcTimer); arcTimer = null; }
+        function stopWheelTimer() {
+          if (wheelTimer) { clearInterval(wheelTimer); wheelTimer = null; }
         }
 
-        function restartArcTimer() {
-          stopArcTimer();
-          startArcTimer();
+        function restartWheelTimer() {
+          stopWheelTimer();
+          startWheelTimer();
         }
 
-        // Click any visible side card to bring it smoothly to center
-        arcCards.forEach(function (card, idx) {
+        allCards.forEach(function (card, idx) {
           card.addEventListener('click', function () {
-            if (idx === activeIdx) return;
-            var diff = (idx - activeIdx + totalArc) % totalArc;
-            var dir = diff <= Math.floor(totalArc / 2) ? 1 : -1;
-            goToArc(idx, dir);
-            restartArcTimer();
+            var curMod = ((stepCount % totalSlots) + totalSlots) % totalSlots;
+            var diff = idx - curMod;
+            if (diff > totalSlots / 2) diff -= totalSlots;
+            if (diff < -totalSlots / 2) diff += totalSlots;
+            if (diff !== 0) {
+              stepCount += diff;
+              updateWheel(true);
+              restartWheelTimer();
+            }
           });
         });
 
-        // Pause on desktop hover
-        arcStage.addEventListener('mouseenter', stopArcTimer);
-        arcStage.addEventListener('mouseleave', startArcTimer);
+        arcStage.addEventListener('mouseenter', stopWheelTimer);
+        arcStage.addEventListener('mouseleave', startWheelTimer);
 
-        // Mobile Touch Swipe Support
-        var touchStartX = 0;
+        var tStartX = 0;
         arcStage.addEventListener('touchstart', function (e) {
-          touchStartX = e.changedTouches[0].clientX;
-          stopArcTimer();
+          tStartX = e.changedTouches[0].clientX;
+          stopWheelTimer();
         }, { passive: true });
         arcStage.addEventListener('touchend', function (e) {
-          var dx = e.changedTouches[0].clientX - touchStartX;
-          if (Math.abs(dx) > 35) {
-            goToArc(activeIdx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+          var dx = e.changedTouches[0].clientX - tStartX;
+          if (Math.abs(dx) > 30) {
+            stepCount += (dx < 0 ? 1 : -1);
+            updateWheel(true);
           }
-          startArcTimer();
+          startWheelTimer();
         }, { passive: true });
 
-        updateArcPositions(false);
-        startArcTimer();
+        updateWheel(false);
+        startWheelTimer();
       }
     }
 
