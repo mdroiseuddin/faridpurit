@@ -275,15 +275,17 @@
   }
 
   function initSite() {
-    // A. Badge Typewriter
+    // A. Badge Typewriter (Collision-Safe & Mobile Responsive)
     var badgeEl = document.getElementById('badge-typewriter');
-    if (badgeEl) {
+    if (badgeEl && !badgeEl.dataset.fitTyped) {
+      badgeEl.dataset.fitTyped = '1';
       var badgeStr = 'Trusted IT Institute & Digital Partner in Faridpur';
+      badgeEl.textContent = '';
       var bIdx = 0;
       (function typeBadge() {
-        if (bIdx < badgeStr.length) {
-          badgeEl.textContent += badgeStr.charAt(bIdx++);
-          setTimeout(typeBadge, 38);
+        if (bIdx <= badgeStr.length) {
+          badgeEl.textContent = badgeStr.slice(0, bIdx++);
+          setTimeout(typeBadge, 36);
         } else {
           var cur = document.querySelector('.type-cursor');
           if (cur) { cur.style.animation = 'none'; cur.style.opacity = '0'; }
@@ -586,6 +588,137 @@
     }
     if (revModal) {
       revModal.addEventListener('click', function (e) { if (e.target === revModal) revModal.classList.remove('open'); });
+    }
+
+    // P3. Curved Arc Auto-Sliding Student Showcase (Smooth Slide + Pause + Swipe)
+    var arcStage = document.getElementById('fitArcStage');
+    if (arcStage && !arcStage.dataset.arcInit) {
+      arcStage.dataset.arcInit = '1';
+      var arcCards = Array.from(arcStage.querySelectorAll('.fit-arc-card'));
+      var arcCaption = document.getElementById('fitArcCaption');
+      var arcNameEl = document.getElementById('fitArcName');
+      var arcRoleEl = document.getElementById('fitArcRole');
+      var arcDotsWrap = document.getElementById('fitArcDots');
+      var totalArc = arcCards.length;
+
+      if (totalArc >= 5) {
+        var activeIdx = 0;
+        var lastDir = 1; // 1 = forward, -1 = backward
+        var arcTimer = null;
+        var arcDots = [];
+
+        // Build minimal indicator dots
+        if (arcDotsWrap) {
+          arcDotsWrap.innerHTML = '';
+          arcCards.forEach(function (card, idx) {
+            var dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'fit-arc-dot' + (idx === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', card.getAttribute('data-name') || ('Student ' + (idx + 1)));
+            dot.addEventListener('click', function () {
+              goToArc(idx, idx >= activeIdx ? 1 : -1);
+              restartArcTimer();
+            });
+            arcDotsWrap.appendChild(dot);
+            arcDots.push(dot);
+          });
+        }
+
+        function updateArcPositions(animateCaption) {
+          var half = Math.floor(totalArc / 2);
+          arcCards.forEach(function (card, i) {
+            var diff = (i - activeIdx + totalArc) % totalArc;
+            if (diff > half) diff -= totalArc;
+
+            var slot = 'park-right';
+            if (diff === 0) slot = '0';
+            else if (diff === -1) slot = '-1';
+            else if (diff === 1) slot = '1';
+            else if (diff === -2) slot = '-2';
+            else if (diff === 2) slot = '2';
+            else if (diff === -3) slot = 'out-left';
+            else if (diff === 3) slot = 'out-right';
+            else slot = lastDir >= 0 ? 'park-right' : 'park-left';
+
+            card.setAttribute('data-slot', slot);
+          });
+
+          arcDots.forEach(function (d, idx) {
+            d.classList.toggle('active', idx === activeIdx);
+          });
+
+          var currentCard = arcCards[activeIdx];
+          var nextName = currentCard.getAttribute('data-name') || '';
+          var nextRole = currentCard.getAttribute('data-role') || '';
+
+          if (animateCaption && arcCaption && arcNameEl && arcRoleEl) {
+            arcCaption.classList.add('is-fading');
+            setTimeout(function () {
+              arcNameEl.textContent = nextName;
+              arcRoleEl.textContent = nextRole;
+              arcCaption.classList.remove('is-fading');
+            }, 190);
+          } else if (arcNameEl && arcRoleEl) {
+            arcNameEl.textContent = nextName;
+            arcRoleEl.textContent = nextRole;
+          }
+        }
+
+        function goToArc(nextIdx, dir) {
+          lastDir = dir || 1;
+          activeIdx = (nextIdx + totalArc) % totalArc;
+          updateArcPositions(true);
+        }
+
+        function startArcTimer() {
+          if (arcTimer) clearInterval(arcTimer);
+          // Smooth 0.78s glide + ~2.4s comfortable reading pause on center profile
+          arcTimer = setInterval(function () {
+            goToArc(activeIdx + 1, 1);
+          }, 3200);
+        }
+
+        function stopArcTimer() {
+          if (arcTimer) { clearInterval(arcTimer); arcTimer = null; }
+        }
+
+        function restartArcTimer() {
+          stopArcTimer();
+          startArcTimer();
+        }
+
+        // Click any visible side card to bring it smoothly to center
+        arcCards.forEach(function (card, idx) {
+          card.addEventListener('click', function () {
+            if (idx === activeIdx) return;
+            var diff = (idx - activeIdx + totalArc) % totalArc;
+            var dir = diff <= Math.floor(totalArc / 2) ? 1 : -1;
+            goToArc(idx, dir);
+            restartArcTimer();
+          });
+        });
+
+        // Pause on desktop hover
+        arcStage.addEventListener('mouseenter', stopArcTimer);
+        arcStage.addEventListener('mouseleave', startArcTimer);
+
+        // Mobile Touch Swipe Support
+        var touchStartX = 0;
+        arcStage.addEventListener('touchstart', function (e) {
+          touchStartX = e.changedTouches[0].clientX;
+          stopArcTimer();
+        }, { passive: true });
+        arcStage.addEventListener('touchend', function (e) {
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 35) {
+            goToArc(activeIdx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+          }
+          startArcTimer();
+        }, { passive: true });
+
+        updateArcPositions(false);
+        startArcTimer();
+      }
     }
 
     // Q. Samira AI Chatbot
