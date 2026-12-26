@@ -1282,22 +1282,11 @@ html body .is-static-page .single-post-flex > aside {
   }
   .back-to-top:hover { background: var(--brand-accent, #1d4ed8); }
   .back-to-top.show { display: flex !important; opacity: 1; transform: translateY(0); }
-  #fit-admission-widget:hover { transform: scale(1.05); color: #fff; }
-  .fit-adm-icon { width: 44px !important; height: 44px !important; max-width: 44px !important; object-fit: contain; border-radius: 50%; margin-top: -22px; margin-left: -6px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4)); }
-  .fit-adm-badge-3d { width: 32px !important; height: 32px !important; border-radius: 50%; background: linear-gradient(145deg, #fde047, #f59e0b); border: 2px solid #fff; display: flex; align-items: center; justify-content: center; margin-top: -12px; margin-left: -4px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); animation: fdwFloat 2.4s ease-in-out infinite; flex-shrink: 0; }
-  .fit-adm-badge-3d svg { width: 17px !important; height: 17px !important; }
-  .fit-adm-content { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; }
-  .fit-adm-label { font-size: 9px; font-weight: 700; opacity: 0.95; text-transform: uppercase; letter-spacing: 0.5px; }
-  #fit-adm-counter { font-size: 14px; font-weight: 800; font-family: monospace; }
-  #fit-adm-tooltip {
       position: absolute; bottom: 120%; left: 0; background: #dc2626; color: #fff; padding: 6px 10px;
       border-radius: 6px; font-size: 12px; font-weight: 700; white-space: nowrap;
       box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3); opacity: 0; visibility: hidden;
       transition: opacity 0.25s ease, transform 0.25s ease; transform: translateY(8px); pointer-events: none;
   }
-  #fit-adm-tooltip::after { content: ""; position: absolute; top: 100%; left: 20px; border-width: 6px; border-style: solid; border-color: #dc2626 transparent transparent transparent; }
-  #fit-admission-widget.is-alert { background: linear-gradient(135deg, #ef4444, #b91c1c) !important; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4); animation: shake 0.5s ease-in-out; }
-  #fit-admission-widget.is-alert #fit-adm-tooltip { opacity: 1; visibility: visible; transform: translateY(0); }
 
   /* Strictly Scoped Community Join Box (Never Touches Normal Post Links) */
   html body .community-join-wrapper {
@@ -1350,12 +1339,6 @@ html body .is-static-page .single-post-flex > aside {
 
   /* Mobile Floating Button Safe Offset (Above AdSense Anchor Ads) */
   @media (max-width: 767px) {
-      #fit-admission-widget {
-          bottom: 76px !important;
-          left: 10px !important;
-          transform: scale(0.88);
-          transform-origin: left bottom;
-      }
       .back-to-top {
           bottom: 76px !important;
           right: 12px !important;
@@ -2137,7 +2120,7 @@ html body .is-static-page .single-post-flex > aside {
           bindImageSkeletons(c);
       }
 
-      window.tepCopyLink = function (btn) {
+      window.fitCopyLink = function (btn) {
     const u = btn.getAttribute("data-url") || location.href;
     const done = function () {
         const icon = btn.querySelector("i");
@@ -2969,13 +2952,9 @@ st.addEventListener("blur", function () { if (!hasVoted) rS(); });
           // Zero-Reflow Single RAF Scroll Handler
           const mainNav = document.getElementById("main-nav");
           const backToTopBtn = document.getElementById("back-to-top");
-          const admissionWidget = document.getElementById("fit-admission-widget");
-          const counterEl = document.getElementById("fit-adm-counter");
-          const tooltipEl = document.getElementById("fit-adm-tooltip");
           let admissionScore = parseFloat(localStorage.getItem("faridpurit_admission_score")) || 0.0000;
           if (counterEl) counterEl.innerText = "Open";
-          let lastScrollTop = 0, scrollTicking = false, scrollTimeout, deductInterval;
-          const admissionMessages = ["ভর্তি চলছে! 🎓", "সিট সীমিত, আজই যোগাযোগ করুন! 📞", "কোর্স সম্পর্কে জানতে WhatsApp করুন! 💬", "ফ্রি কনসালটেন্সির জন্য মেসেজ দিন! ✨"];
+          let lastScrollTop = 0, scrollTicking = false;
 
           if (backToTopBtn) {
               backToTopBtn.addEventListener("click", function () {
@@ -3000,32 +2979,6 @@ st.addEventListener("blur", function () { if (!hasVoted) rS(); });
                   }
                   if (mainNav) mainNav.classList.toggle("shadow-nav-active", y > 100);
                   if (backToTopBtn) backToTopBtn.classList.toggle("show", y > 500);
-                  if (admissionWidget && counterEl && tooltipEl) {
-                      clearInterval(deductInterval);
-                      admissionWidget.classList.remove("is-alert");
-                      if (diff > 0) {
-                          admissionScore += (diff / vh) * 0.0009;
-                          counterEl.innerText = "Open";
-                      }
-                      clearTimeout(scrollTimeout);
-                      scrollTimeout = setTimeout(function () {
-                          localStorage.setItem("faridpurit_admission_score", admissionScore.toFixed(4));
-                          tooltipEl.innerText = admissionMessages[Math.floor(Math.random() * admissionMessages.length)];
-                          admissionWidget.classList.add("is-alert");
-                          let deductTicks = 0;
-deductInterval = setInterval(function () {
-    if (document.hidden) return;
-    deductTicks++;
-    if (admissionScore > 0 && deductTicks <= 15) {
-        admissionScore = Math.max(0, admissionScore - 0.0005);
-        counterEl.innerText = "Open";
-    } else {
-        clearInterval(deductInterval);
-        localStorage.setItem("faridpurit_admission_score", admissionScore.toFixed(4));
-    }
-}, 1000);
-                      }, 1500);
-                  }
                   scrollTicking = false;
               });
           }, { passive: true });
@@ -3037,3 +2990,361 @@ deductInterval = setInterval(function () {
           initFaridpurit();
       }
   })();
+/* ==========================================================
+   FARIDPUR IT HOMEPAGE SECTION LOGIC (from main-site.js, hubuhu)
+   Badge typewriter, booking form, corporate slider,
+   student arc wheel, review login gate.
+   (Countdown timer already inline in the theme block.)
+   ========================================================== */
+(function () {
+  'use strict';
+  const BOOKING_FORM_API = 'https://script.google.com/macros/s/AKfycbxf-z1-RgygnsGtvajnjfeHR4RmT0OIDM0ILL6SxrJZXtLzapqGwrMJAoMROPtUxbVEvg/exec';
+
+  window.submitBookingForm = async function (e) {
+    e.preventDefault();
+    var form = e.target;
+    var btn = document.getElementById('bookingSubmitBtn');
+    var originalText = btn ? btn.innerHTML : 'জমা দিন';
+    if (btn) { btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> অপেক্ষা করুন...'; btn.disabled = true; }
+    try {
+      var formData = new FormData(form);
+      var response = await fetch(BOOKING_FORM_API, { method: 'POST', body: formData });
+      if (response.ok) {
+        try {
+          localStorage.setItem('b_nm', form.Name.value);
+          localStorage.setItem('b_ph', form.Phone.value);
+          localStorage.setItem('b_em', form.Email.value);
+          localStorage.setItem('b_ad', form.Address.value);
+          localStorage.setItem('b_ty', form.Type.value);
+        } catch (err) {}
+        var card = document.getElementById('bookingCard');
+        if (card) card.classList.remove('is-flipped');
+        var modal = document.getElementById('itModal');
+        if (modal) {
+          modal.style.display = 'flex';
+          setTimeout(function () { modal.style.opacity = '1'; modal.children[0].style.transform = 'scale(1)'; }, 10);
+        }
+      } else {
+        alert('সমস্যা হয়েছে, আবার চেষ্টা করুন।');
+      }
+    } catch (error) {
+      alert('ইন্টারনেট সংযোগ চেক করুন!');
+    } finally {
+      if (btn) { btn.innerHTML = originalText; btn.disabled = false; }
+    }
+  };
+
+  window.closeModal = function () {
+    var modal = document.getElementById('itModal');
+    if (!modal) return;
+    modal.style.opacity = '0';
+    modal.children[0].style.transform = 'scale(0.8)';
+    setTimeout(function () { modal.style.display = 'none'; }, 300);
+  };
+
+  function initHomeSection() {
+    // Badge Typewriter
+    var badgeEl = document.getElementById('badge-typewriter');
+    if (badgeEl && !badgeEl.dataset.fitTyped) {
+      badgeEl.dataset.fitTyped = '1';
+      var badgeStr = 'Trusted IT Institute & Digital Partner in Faridpur';
+      badgeEl.textContent = '';
+      var bIdx = 0;
+      (function typeBadge() {
+        if (bIdx <= badgeStr.length) {
+          badgeEl.textContent = badgeStr.slice(0, bIdx++);
+          setTimeout(typeBadge, 36);
+        } else {
+          var cur = document.querySelector('.type-cursor');
+          if (cur) { cur.style.animation = 'none'; cur.style.opacity = '0'; }
+        }
+      })();
+    }
+
+    // Restore Saved Booking Form Inputs
+    var fm = document.getElementById('bookingForm');
+    if (fm) {
+      try {
+        fm.Name.value = localStorage.getItem('b_nm') || '';
+        fm.Phone.value = localStorage.getItem('b_ph') || '';
+        fm.Email.value = localStorage.getItem('b_em') || '';
+        fm.Address.value = localStorage.getItem('b_ad') || '';
+        fm.Type.value = localStorage.getItem('b_ty') || '';
+      } catch (e) {}
+    }
+
+    // Corporate Auto-Slider
+    var mcTrack = document.getElementById('mc-track');
+    if (mcTrack) {
+      var sliderInt;
+      var startSlide = function () {
+        sliderInt = setInterval(function () {
+          var card = mcTrack.querySelector('.mc-card');
+          if (!card) return;
+          var gap = parseInt(window.getComputedStyle(mcTrack).gap, 10) || 0;
+          var amt = card.offsetWidth + gap;
+          if (Math.ceil(mcTrack.scrollLeft + mcTrack.clientWidth) >= mcTrack.scrollWidth - 5) {
+            mcTrack.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            mcTrack.scrollBy({ left: amt, behavior: 'smooth' });
+          }
+        }, 3000);
+      };
+      startSlide();
+      mcTrack.addEventListener('mouseenter', function () { clearInterval(sliderInt); });
+      mcTrack.addEventListener('mouseleave', startSlide);
+      mcTrack.addEventListener('touchstart', function () { clearInterval(sliderInt); }, { passive: true });
+      mcTrack.addEventListener('touchend', startSlide, { passive: true });
+    }
+
+    // Review Portal Login Gate
+    var openRevGate = document.getElementById('openReviewLoginGateBtn');
+    var closeRevGate = document.getElementById('closeReviewLoginModal');
+    var revModal = document.getElementById('fitReviewLoginModal');
+    if (openRevGate && revModal) {
+      openRevGate.addEventListener('click', function () { revModal.classList.add('open'); });
+    }
+    if (closeRevGate && revModal) {
+      closeRevGate.addEventListener('click', function () { revModal.classList.remove('open'); });
+    }
+    if (revModal) {
+      revModal.addEventListener('click', function (e) { if (e.target === revModal) revModal.classList.remove('open'); });
+    }
+
+    // True Circular Wheel Auto-Loop Student Showcase
+    var arcStage = document.getElementById('fitArcStage');
+    var arcWheel = document.getElementById('fitArcWheel');
+    if (arcStage && arcWheel && !arcStage.dataset.wheelInit) {
+      arcStage.dataset.wheelInit = '1';
+      var baseCards = Array.from(arcWheel.querySelectorAll('.fit-arc-card'));
+      var uniqueCount = baseCards.length;
+      if (uniqueCount >= 5) {
+        baseCards.forEach(function (orig) {
+          var clone = orig.cloneNode(true);
+          clone.classList.remove('is-active');
+          clone.setAttribute('aria-hidden', 'true');
+          arcWheel.appendChild(clone);
+        });
+        var allCards = Array.from(arcWheel.querySelectorAll('.fit-arc-card'));
+        var totalSlots = allCards.length;
+        var stepAngle = 360 / totalSlots;
+        allCards.forEach(function (card, idx) {
+          card.style.setProperty('--angle', (idx * stepAngle) + 'deg');
+        });
+        var arcCaption = document.getElementById('fitArcCaption');
+        var arcNameEl = document.getElementById('fitArcName');
+        var arcRoleEl = document.getElementById('fitArcRole');
+        var arcDotsWrap = document.getElementById('fitArcDots');
+        var stepCount = 0;
+        var wheelTimer = null;
+        var arcDots = [];
+        if (arcDotsWrap) {
+          arcDotsWrap.innerHTML = '';
+          baseCards.forEach(function (card, idx) {
+            var dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'fit-arc-dot' + (idx === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', card.getAttribute('data-name') || ('Student ' + (idx + 1)));
+            dot.addEventListener('click', function () {
+              jumpToStudent(idx);
+              restartWheelTimer();
+            });
+            arcDotsWrap.appendChild(dot);
+            arcDots.push(dot);
+          });
+        }
+        function updateWheel(animateCaption) {
+          arcWheel.style.transform = 'rotate(' + (-stepCount * stepAngle) + 'deg)';
+          var activeSlot = ((stepCount % totalSlots) + totalSlots) % totalSlots;
+          var activeUnique = activeSlot % uniqueCount;
+          allCards.forEach(function (card, i) {
+            card.classList.toggle('is-active', i === activeSlot);
+          });
+          arcDots.forEach(function (d, i) {
+            d.classList.toggle('active', i === activeUnique);
+          });
+          var currentCard = allCards[activeSlot];
+          var nextName = currentCard.getAttribute('data-name') || '';
+          var nextRole = currentCard.getAttribute('data-role') || '';
+          if (animateCaption && arcCaption && arcNameEl && arcRoleEl) {
+            arcCaption.classList.add('is-fading');
+            setTimeout(function () {
+              arcNameEl.textContent = nextName;
+              arcRoleEl.textContent = nextRole;
+              arcCaption.classList.remove('is-fading');
+            }, 200);
+          } else if (arcNameEl && arcRoleEl) {
+            arcNameEl.textContent = nextName;
+            arcRoleEl.textContent = nextRole;
+          }
+        }
+        function jumpToStudent(targetUniqueIdx) {
+          var curUnique = (((stepCount % uniqueCount) + uniqueCount) % uniqueCount);
+          var diff = targetUniqueIdx - curUnique;
+          if (diff > uniqueCount / 2) diff -= uniqueCount;
+          if (diff < -uniqueCount / 2) diff += uniqueCount;
+          if (diff !== 0) {
+            stepCount += diff;
+            updateWheel(true);
+          }
+        }
+        function startWheelTimer() {
+          if (wheelTimer) clearInterval(wheelTimer);
+          wheelTimer = setInterval(function () {
+            stepCount += 1;
+            updateWheel(true);
+          }, 2800);
+        }
+        function stopWheelTimer() {
+          if (wheelTimer) { clearInterval(wheelTimer); wheelTimer = null; }
+        }
+        function restartWheelTimer() {
+          stopWheelTimer();
+          startWheelTimer();
+        }
+        allCards.forEach(function (card, idx) {
+          card.addEventListener('click', function () {
+            var curMod = ((stepCount % totalSlots) + totalSlots) % totalSlots;
+            var diff = idx - curMod;
+            if (diff > totalSlots / 2) diff -= totalSlots;
+            if (diff < -totalSlots / 2) diff += totalSlots;
+            if (diff !== 0) {
+              stepCount += diff;
+              updateWheel(true);
+              restartWheelTimer();
+            }
+          });
+        });
+        arcStage.addEventListener('mouseenter', stopWheelTimer);
+        arcStage.addEventListener('mouseleave', startWheelTimer);
+        var tStartX = 0;
+        arcStage.addEventListener('touchstart', function (e) {
+          tStartX = e.changedTouches[0].clientX;
+          stopWheelTimer();
+        }, { passive: true });
+        arcStage.addEventListener('touchend', function (e) {
+          var dx = e.changedTouches[0].clientX - tStartX;
+          if (Math.abs(dx) > 30) {
+            stepCount += (dx < 0 ? 1 : -1);
+            updateWheel(true);
+          }
+          startWheelTimer();
+        }, { passive: true });
+        updateWheel(false);
+        startWheelTimer();
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHomeSection);
+  else initHomeSection();
+})();
+
+/* ==========================================================
+   SAMIRA AI CHATBOT + MOBILE SUBMENU (from main-site.js)
+   ========================================================== */
+(function () {
+  'use strict';
+  const CHAT_API_URL = 'https://script.google.com/macros/s/AKfycbxysqx7gymV_FY0gWBKN7YybASYXnHaLqiceZq7Mfbq1uOdzynRyaZt13fjNtCiZRZM/exec';
+  function initChatAndSubmenu() {
+    document.querySelectorAll('.mobile-submenu-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var li = btn.closest('.mobile-has-submenu');
+        if (li) li.classList.toggle('open');
+      });
+    });
+    var toggleBtn = document.getElementById('fitChatToggleBtn');
+    var closeBtn = document.getElementById('fitChatClose');
+    var chatWindow = document.getElementById('fitChatWindow');
+    var chatBody = document.getElementById('fitChatBody');
+    var input = document.getElementById('fitChatInput');
+    var sendBtn = document.getElementById('fitChatSendBtn');
+    var typing = document.getElementById('fitTyping');
+    if (toggleBtn && closeBtn && chatWindow) {
+      var sessionId = 'FIT-WEB-' + Math.floor(10000 + Math.random() * 90000);
+      var chatHistory = [];
+      var toggleChat = function () {
+        chatWindow.classList.toggle('open');
+        toggleBtn.style.transform = chatWindow.classList.contains('open') ? 'scale(0)' : 'scale(1)';
+      };
+      toggleBtn.addEventListener('click', toggleChat);
+      closeBtn.addEventListener('click', toggleChat);
+      var fmtTime = function () {
+        var now = new Date(), h = now.getHours(), m = now.getMinutes();
+        return (h % 12 || 12) + ':' + (m < 10 ? '0' + m : m) + ' ' + (h >= 12 ? 'PM' : 'AM');
+      };
+      var addMsg = function (text, role) {
+        var div = document.createElement('div');
+        div.className = 'fit-msg ' + role;
+        var tick = role === 'user' ? ' <i class="fas fa-check-double" style="color:#53bdeb;font-size:10px;"></i>' : '';
+        div.innerHTML = text.replace(/\n/g, '<br/>') + '<span class="fit-msg-time">' + fmtTime() + tick + '</span>';
+        chatBody.insertBefore(div, typing);
+        chatBody.scrollTop = chatBody.scrollHeight;
+        chatHistory.push({ role: role, content: text });
+      };
+      var typeMsg = function (text) {
+        var div = document.createElement('div');
+        div.className = 'fit-msg model';
+        div.innerHTML = '<span class="fit-text-content"></span><span class="fit-msg-time">' + fmtTime() + '</span>';
+        chatBody.insertBefore(div, typing);
+        var span = div.querySelector('.fit-text-content');
+        var clean = text.replace(/<br\s*\/?>/gi, ' ');
+        var i = 0;
+        chatHistory.push({ role: 'model', content: text });
+        (function step() {
+          if (i < clean.length) {
+            span.textContent += clean.charAt(i++);
+            chatBody.scrollTop = chatBody.scrollHeight;
+            setTimeout(step, 22);
+          } else {
+            span.innerHTML = text.replace(/\n/g, '<br/>');
+            chatBody.scrollTop = chatBody.scrollHeight;
+          }
+        })();
+      };
+      var sendMessage = async function () {
+        var text = input.value.trim();
+        if (!text) return;
+        addMsg(text, 'user');
+        input.value = '';
+        sendBtn.disabled = true;
+        if (typing) typing.style.display = 'flex';
+        chatBody.scrollTop = chatBody.scrollHeight;
+        try {
+          var res = await fetch(CHAT_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'public_ai_chat',
+              message: text,
+              history: chatHistory.slice(0, -1),
+              sessionId: sessionId,
+              userContext: { name: 'Visitor', phone: 'Unknown', role: 'Public', course: 'Website Visitor' }
+            })
+          });
+          var data = await res.json();
+          if (typing) typing.style.display = 'none';
+          sendBtn.disabled = false;
+          if (data && data.success) {
+            if (data.reply === 'SPAM_CLOSE') {
+              typeMsg('অপ্রাসঙ্গিক বার্তার কারণে চ্যাটটি বন্ধ করা হলো। প্রয়োজনে 01642890942 নম্বরে কল করুন।');
+              input.disabled = true;
+            } else {
+              typeMsg(data.reply);
+            }
+          } else {
+            typeMsg((data && data.message) || 'দুঃখিত, বুঝতে পারিনি।');
+          }
+        } catch (err) {
+          if (typing) typing.style.display = 'none';
+          sendBtn.disabled = false;
+          typeMsg('নেটওয়ার্ক সমস্যা। দয়া করে 01642890942 নম্বরে কল করুন।');
+        }
+      };
+      sendBtn.addEventListener('click', sendMessage);
+      input.addEventListener('keypress', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initChatAndSubmenu);
+  else initChatAndSubmenu();
+})();
