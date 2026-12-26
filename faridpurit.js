@@ -2952,8 +2952,6 @@ st.addEventListener("blur", function () { if (!hasVoted) rS(); });
           // Zero-Reflow Single RAF Scroll Handler
           const mainNav = document.getElementById("main-nav");
           const backToTopBtn = document.getElementById("back-to-top");
-          let admissionScore = parseFloat(localStorage.getItem("faridpurit_admission_score")) || 0.0000;
-          if (counterEl) counterEl.innerText = "Open";
           let lastScrollTop = 0, scrollTicking = false;
 
           if (backToTopBtn) {
