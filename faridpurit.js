@@ -1,4 +1,4 @@
-  /* ==========================================================================
+/* ==========================================================================
     FARIDPURIT.COM - CLEAN MASTER ENGINE V5 (2027)
     Zero Conflicts | Permanent HERO2 + Full Shimmer | Smart Sticky Sidebar
     Unified Font (Zero Jump) | Top 12 Categories (5+ Posts) | Full Responsive
@@ -29,7 +29,7 @@
       const HERO_CACHE_KEY = "fit_hero_v5_cache";
       const HERO_CACHE_TTL = 120000; // ২ মিনিট (রি-ভিজিটে ইনস্ট্যান্ট লোড)
 
-      const RAW_LOGO = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgfKRu6gbAKqQoIlMxINP7mnBcaoVrBuzacyV4NQsp_YvhKqCBYPJ2ixy7Im9qovlwVDE77rW3PakLkVXOTIWY6tEThwQJILDDAN_1dCx_mDu92WSgtvX9sQMBMDi_-rqZIEMQVJUypFmG66rXmmJ0lkTD1ECNpKiixXTWyouqFAApTI2WiMtN8_GzJgPB/s1600-rw/Faridpur%20It%20Institute%20Red%20Logo%20Icon%20webp.webp";
+      const RAW_LOGO = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgfKRu6gbAKqQoIlMxINP7mnBcaoVrBuzacyV4NQsp_YvhKqCBYPJ2ixy7Im9qovlwVDE77rW3P-akLkVXOTlWY6tEThwQJILDDAN_1dCx_mDu92WSgtvX9sQMBMDi_-rqZIEMQVJUypFmG66rXmmJ0lkTD1ECNpKiixXTWyouqFAApTI2WiMtN8_GzJgPB/s1600-rw/Faridpur%20It%20Institute%20Red%20Logo%20Icon%20webp.webp";
       const ADSENSE_CLIENT = "ca-pub-xxxxxx";
       const ADSENSE_INARTICLE_SLOT = "xxxxxx";
       const ADSENSE_HERO_SLOT = "xxxxxx";
@@ -38,7 +38,7 @@
       const ADSTERRA_NATIVE_KEY = "dd6a675c1019324f6e641f160ca5fa9e";
       const ADSTERRA_NATIVE_SRC = "https://bauval.org/21/" + ADSTERRA_NATIVE_KEY;
       const ADSTERRA_SOCIAL_SRC = "https://bauval.org/14/f626577a4e0a2111f1206a125dbaf7d2";
-      const REVIEWS_API = "xxxxxx";
+      const REVIEWS_API = "https://script.google.com/macros/s/AKfycbzf3rkudPWV8DIfsnfKEDzZeY_kBJ22mCz7UzHNtszXCWpoDFrSXx6MZ-8k1tGQ2Sw6/exec";
 
       if (IS_HOME) {
           document.documentElement.classList.add("fit-is-home");
@@ -155,7 +155,7 @@
   @keyframes skFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes fdwFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.06); } }
   @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px) rotate(-3deg); } 75% { transform: translateX(3px) rotate(3deg); } }
-  @keyframes fitrrFadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fitrFadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 
   /* Universal Skeleton & Smooth Image Reveal System */
   .sk-anim, .ad-loading-skeleton, .fit-sk {
@@ -715,7 +715,7 @@ html body .is-static-page .single-post-flex > aside {
   }
 
   /* Reading Progress Bar */
-  #faridpurit-read-progress {
+  #fit-read-progress {
       position: fixed;
       top: 0;
       left: 0;
@@ -1188,17 +1188,17 @@ html body .is-static-page .single-post-flex > aside {
   .avatar-image-container img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
 
   /* Reader Reviews Widget */
-  .fitrr-container { margin: 2.5rem 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; font-family: inherit; }
-  .fitrr-heading { font-size: 21px; font-weight: 700; color: #334155; }
-  .fitrr-pill { background-color: #f8fafc; border-radius: 50px; padding: 8px 24px; display: inline-flex; align-items: center; gap: 12px; border: 1px solid #e2e8f0; }
-  .fitrr-stars { display: flex; gap: 4px; color: #fbbf24; font-size: 22px; cursor: pointer; }
-  .fitrr-star-icon { transition: transform 0.2s ease; }
-  .fitrr-star-icon:hover { transform: scale(1.15); }
-  .fitrr-avg-txt { font-size: 14px; color: #475569; font-weight: 600; }
-  .fitrr-count-txt { font-size: 13px; color: #64748b; }
-  .fitrr-msg { color: #16a34a; font-size: 14px; font-weight: 700; margin-top: 4px; display: none; }
-  .fitrr-msg-show { display: block; animation: fitrrFadeIn 0.3s ease; }
-  .fitrr-shimmer { background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; animation: skShimmer 1.5s infinite; color: transparent !important; border-radius: 4px; }
+  .fitr-container { margin: 2.5rem 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; font-family: inherit; }
+  .fitr-heading { font-size: 21px; font-weight: 700; color: #334155; }
+  .fitr-pill { background-color: #f8fafc; border-radius: 50px; padding: 8px 24px; display: inline-flex; align-items: center; gap: 12px; border: 1px solid #e2e8f0; }
+  .fitr-stars { display: flex; gap: 4px; color: #fbbf24; font-size: 22px; cursor: pointer; }
+  .fitr-star-icon { transition: transform 0.2s ease; }
+  .fitr-star-icon:hover { transform: scale(1.15); }
+  .fitr-avg-txt { font-size: 14px; color: #475569; font-weight: 600; }
+  .fitr-count-txt { font-size: 13px; color: #64748b; }
+  .fitr-msg { color: #16a34a; font-size: 14px; font-weight: 700; margin-top: 4px; display: none; }
+  .fitr-msg-show { display: block; animation: fitrFadeIn 0.3s ease; }
+  .fitr-shimmer { background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; animation: skShimmer 1.5s infinite; color: transparent !important; border-radius: 4px; }
 
   /* Related Posts Bottom */
   .related-posts-bottom {
@@ -1260,7 +1260,7 @@ html body .is-static-page .single-post-flex > aside {
       margin-bottom: 4px;
   }
 
-  /* Back to Top & Funny Donate (Compact) */
+  /* Back to Top & Admission Widget (Compact) */
   .back-to-top {
       position: fixed;
       bottom: 1.5rem;
@@ -1282,22 +1282,22 @@ html body .is-static-page .single-post-flex > aside {
   }
   .back-to-top:hover { background: var(--brand-accent, #1d4ed8); }
   .back-to-top.show { display: flex !important; opacity: 1; transform: translateY(0); }
-  #funny-donate-widget:hover { transform: scale(1.05); color: #fff; }
-  .fdw-icon { width: 44px !important; height: 44px !important; max-width: 44px !important; object-fit: contain; border-radius: 50%; margin-top: -22px; margin-left: -6px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4)); }
-  .fdw-badge-3d { width: 32px !important; height: 32px !important; border-radius: 50%; background: linear-gradient(145deg, #fde047, #f59e0b); border: 2px solid #fff; display: flex; align-items: center; justify-content: center; margin-top: -12px; margin-left: -4px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); animation: fdwFloat 2.4s ease-in-out infinite; flex-shrink: 0; }
-  .fdw-badge-3d svg { width: 17px !important; height: 17px !important; }
-  .fdw-content { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; }
-  .fdw-label { font-size: 9px; font-weight: 700; opacity: 0.95; text-transform: uppercase; letter-spacing: 0.5px; }
-  #fdw-counter { font-size: 14px; font-weight: 800; font-family: monospace; }
-  #fdw-tooltip {
+  #fit-admission-widget:hover { transform: scale(1.05); color: #fff; }
+  .fit-adm-icon { width: 44px !important; height: 44px !important; max-width: 44px !important; object-fit: contain; border-radius: 50%; margin-top: -22px; margin-left: -6px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4)); }
+  .fit-adm-badge-3d { width: 32px !important; height: 32px !important; border-radius: 50%; background: linear-gradient(145deg, #fde047, #f59e0b); border: 2px solid #fff; display: flex; align-items: center; justify-content: center; margin-top: -12px; margin-left: -4px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); animation: fdwFloat 2.4s ease-in-out infinite; flex-shrink: 0; }
+  .fit-adm-badge-3d svg { width: 17px !important; height: 17px !important; }
+  .fit-adm-content { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; }
+  .fit-adm-label { font-size: 9px; font-weight: 700; opacity: 0.95; text-transform: uppercase; letter-spacing: 0.5px; }
+  #fit-adm-counter { font-size: 14px; font-weight: 800; font-family: monospace; }
+  #fit-adm-tooltip {
       position: absolute; bottom: 120%; left: 0; background: #dc2626; color: #fff; padding: 6px 10px;
       border-radius: 6px; font-size: 12px; font-weight: 700; white-space: nowrap;
       box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3); opacity: 0; visibility: hidden;
       transition: opacity 0.25s ease, transform 0.25s ease; transform: translateY(8px); pointer-events: none;
   }
-  #fdw-tooltip::after { content: ""; position: absolute; top: 100%; left: 20px; border-width: 6px; border-style: solid; border-color: #dc2626 transparent transparent transparent; }
-  #funny-donate-widget.is-sad { background: linear-gradient(135deg, #ef4444, #b91c1c) !important; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4); animation: shake 0.5s ease-in-out; }
-  #funny-donate-widget.is-sad #fdw-tooltip { opacity: 1; visibility: visible; transform: translateY(0); }
+  #fit-adm-tooltip::after { content: ""; position: absolute; top: 100%; left: 20px; border-width: 6px; border-style: solid; border-color: #dc2626 transparent transparent transparent; }
+  #fit-admission-widget.is-alert { background: linear-gradient(135deg, #ef4444, #b91c1c) !important; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4); animation: shake 0.5s ease-in-out; }
+  #fit-admission-widget.is-alert #fit-adm-tooltip { opacity: 1; visibility: visible; transform: translateY(0); }
 
   /* Strictly Scoped Community Join Box (Never Touches Normal Post Links) */
   html body .community-join-wrapper {
@@ -1341,7 +1341,7 @@ html body .is-static-page .single-post-flex > aside {
   }
   html body .community-join-wrapper .btn-join:hover { opacity: 0.9; transform: translateY(-1px); }
   html body .community-join-wrapper .btn-join.fb-join { background: #1877f2 !important; }
-  html body .community-join-wrapper .btn-join.tg-join { background: #229ed9 !important; }
+  html body .community-join-wrapper .btn-join.yt-join { background: #ff0000 !important; }
   html body .community-join-wrapper .btn-join.wa-join { background: #186100 !important; }
   html body .community-join-wrapper .btn-join i { font-size: 17px; }
   @media (max-width: 640px) {
@@ -1350,7 +1350,7 @@ html body .is-static-page .single-post-flex > aside {
 
   /* Mobile Floating Button Safe Offset (Above AdSense Anchor Ads) */
   @media (max-width: 767px) {
-      #funny-donate-widget {
+      #fit-admission-widget {
           bottom: 76px !important;
           left: 10px !important;
           transform: scale(0.88);
@@ -1722,7 +1722,7 @@ html body .is-static-page .single-post-flex > aside {
               : '';
 
           const html = '' +
-              '<section class="fit-hero2 fit-hero2-live sk-reveal" aria-label="প্রধান খবর">' +
+              '<section class="fit-hero2 fit-hero2-live sk-reveal" aria-label="প্রধান পোস্ট">' +
                 '<div class="fit-hero2-grid">' +
                   '<div class="fit-hero2-main">' +
                     '<div class="fit-hero2-top">' +
@@ -1746,14 +1746,14 @@ html body .is-static-page .single-post-flex > aside {
                   '</div>' +
                   '<aside class="fit-side"><div class="fit-side-inner">' +
                     adHtml +
-                    '<div class="fit-car" aria-label="সাম্প্রতিক খবর">' +
+                    '<div class="fit-car" aria-label="সাম্প্রতিক পোস্ট">' +
                       '<div class="fit-car-track">' +
                         car.map(function (p) {
                             return '<div class="fit-car-slide"><a href="' + esc(safeUrl(p.u)) + '">' + heroPicTag(p.i640, p.t, 640, 400, false) + '<h3>' + esc(p.t) + '</h3></a></div>';
                         }).join("") +
                       '</div>' +
-                      '<button type="button" class="fit-car-btn fit-car-prev" aria-label="আগের খবর">‹</button>' +
-                      '<button type="button" class="fit-car-btn fit-car-next" aria-label="পরের খবর">›</button>' +
+                      '<button type="button" class="fit-car-btn fit-car-prev" aria-label="আগের পোস্ট">‹</button>' +
+                      '<button type="button" class="fit-car-btn fit-car-next" aria-label="পরের পোস্ট">›</button>' +
                       '<div class="fit-car-dots">' +
                         car.map(function (_, i) {
                             return '<button type="button" class="fit-car-dot' + (i ? "" : " on") + '" data-i="' + i + '" aria-label="স্লাইড ' + (i + 1) + '"></button>';
@@ -1763,7 +1763,7 @@ html body .is-static-page .single-post-flex > aside {
                     '<div class="fit-tabs">' +
                       '<div class="fit-tab-head">' +
                         '<button type="button" class="fit-tab-btn on" data-p="0">সর্বশেষ</button>' +
-                        '<button type="button" class="fit-tab-btn" data-p="1">এডিটর্স চয়েস</button>' +
+                        '<button type="button" class="fit-tab-btn" data-p="1">জনপ্রিয়</button>' +
                       '</div>' +
                       '<div class="fit-tab-pane on">' + listHtml(latest) + '</div>' +
                       '<div class="fit-tab-pane">' + listHtml(edList) + '</div>' +
@@ -1921,8 +1921,8 @@ html body .is-static-page .single-post-flex > aside {
           }
 
           Promise.all([
-    usePreFeed(window.__tepPreHero, "/feeds/posts/summary?alt=json&max-results=15"),
-    usePreFeed(window.__tepPreEditors, "/feeds/posts/summary/-/" + encodeURIComponent("এডিটর্স চয়েস") + "?alt=json&max-results=7").catch(function () { return []; })
+    usePreFeed(window.__fitPreHero, "/feeds/posts/summary?alt=json&max-results=15"),
+    usePreFeed(window.__fitPreEditors, "/feeds/posts/summary/-/" + encodeURIComponent("জনপ্রিয়") + "?alt=json&max-results=7").catch(function () { return []; })
 ]).then(function (res) {
               const posts = res[0] || [];
               const editors = res[1] || [];
@@ -2085,10 +2085,10 @@ html body .is-static-page .single-post-flex > aside {
       };
 
       // =========================================================================
-      // 7. UNIFIED FEED RENDERERS (Education, Related 8, Sidebar, Header, Jobs)
+      // 7. UNIFIED FEED RENDERERS (Courses, Related 8, Sidebar, Header, Admission)
       // =========================================================================
-      window.processEduPosts = function (data) {
-          const c = document.getElementById("cat-education-box");
+      window.processCoursesPosts = function (data) {
+          const c = document.getElementById("cat-courses-box");
           if (!c) return;
           const entries = (data && data.feed && data.feed.entry) || [];
           if (entries.length > 0) {
@@ -2137,7 +2137,7 @@ html body .is-static-page .single-post-flex > aside {
           bindImageSkeletons(c);
       }
 
-      window.fitCopyLink = function (btn) {
+      window.tepCopyLink = function (btn) {
     const u = btn.getAttribute("data-url") || location.href;
     const done = function () {
         const icon = btn.querySelector("i");
@@ -2233,12 +2233,12 @@ let relBaseList = [], relFillDone = false;
 
       function loadCategorySections() {
     [
-        ["জাতীয়", "এইচএসসি", ["HSC"], "HSC", 4],
-        ["খেলাধুলা", "স্পোর্টস", ["Sports"], "Sports", 4],
-        ["মতামত", "ইনফো", ["Info"], "Info", 4],
-        ["প্রযুক্তি", "টেক", ["Technology", "প্রযুক্তি"], "প্রযুক্তি", 4],
-        ["শিক্ষা", "চাকরির খবর", ["চাকরির খবর"], "চাকরির খবর", 4],
-        ["Job", "সরকারি চাকরি", ["সরকারি চাকরি"], "সরকারি চাকরি", 8]
+        ["Digital%20Marketing", "ডিজিটাল মার্কেটিং", ["Digital Marketing"], "Digital%20Marketing", 4],
+        ["Web%20Development", "ওয়েব ডেভেলপমেন্ট", ["Web Development"], "Web%20Development", 4],
+        ["Success%20Story", "সফলতার গল্প", ["Success Story"], "Success%20Story", 4],
+        ["Graphic%20Design", "গ্রাফিক ডিজাইন", ["Graphic Design"], "Graphic%20Design", 4],
+        ["Freelancing", "ফ্রিল্যান্সিং ও ক্যারিয়ার", ["Freelancing"], "Freelancing", 4],
+        ["Admission", "ভর্তি ও অফার", ["Admission"], "Admission", 8]
     ].forEach(function (cfg) {
         const link = document.querySelector('.post-grid-container a[href="/search/label/' + cfg[0] + '"]');
         const section = link ? link.closest(".post-grid-container") : null;
@@ -2279,21 +2279,21 @@ let relBaseList = [], relFillDone = false;
     });
 }
 
-function loadJobsSection() {
-          const link = document.querySelector('.post-grid-container a[href*="/search/label/Job"]');
+function loadAdmissionSection() {
+          const link = document.querySelector('.post-grid-container a[href*="/search/label/Admission"]');
           if (!link) return;
           const section = link.closest(".post-grid-container");
           const grid = section ? section.querySelector(".grid-layout") : null;
           if (!grid || grid.querySelector(".grid-card")) return;
 
           if (!grid.querySelector(".sk-card-shell")) grid.innerHTML = buildCardSkeleton(6);
-          const jobsReq = (window.__tepPreJobs && typeof window.__tepPreJobs.then === "function")
-              ? window.__tepPreJobs.then(function (j) {
+          const admissionReq = (window.__fitPreAdmission && typeof window.__fitPreAdmission.then === "function")
+              ? window.__fitPreAdmission.then(function (j) {
                   if (j && j.feed) return j;
-                  return fetch("/feeds/posts/summary/-/Job?alt=json&max-results=6", { credentials: "same-origin" }).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+                  return fetch("/feeds/posts/summary/-/Admission?alt=json&max-results=6", { credentials: "same-origin" }).then(function (r) { if (!r.ok) throw 0; return r.json(); });
               })
-              : fetch("/feeds/posts/summary/-/Job?alt=json&max-results=6", { credentials: "same-origin" }).then(function (r) { if (!r.ok) throw 0; return r.json(); });
-          jobsReq
+              : fetch("/feeds/posts/summary/-/Admission?alt=json&max-results=6", { credentials: "same-origin" }).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+          admissionReq
               .then(function (data) {
                   const entries = (data.feed && data.feed.entry) || [];
                   if (!entries.length) {
@@ -2360,7 +2360,7 @@ function loadJobsSection() {
       let ga4Booted = false;
       function bootGA4() {
           if (ga4Booted) return;
-          ga4Booted = true;
+          ga4Booted = true; if (GA4_ID.indexOf("xxxxxx") !== -1) return;
           if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
               loadScript("https://www.googletagmanager.com/gtag/js?id=" + GA4_ID);
               window.dataLayer = window.dataLayer || [];
@@ -2566,9 +2566,9 @@ function loadJobsSection() {
           normalizeCommentsIframe();
 
           // Rich multi-part skeleton placeholders
-          const eduBox = document.getElementById("cat-education-box");
-          if (eduBox && (eduBox.querySelector(".ad-loading-skeleton") || !eduBox.children.length)) {
-              eduBox.innerHTML = buildCardSkeleton(8);
+          const coursesBox = document.getElementById("cat-courses-box");
+          if (coursesBox && (coursesBox.querySelector(".ad-loading-skeleton") || !coursesBox.children.length)) {
+              coursesBox.innerHTML = buildCardSkeleton(8);
           }
           const advRel = document.getElementById("advanced-related-posts");
           if (advRel && (advRel.querySelector(".ad-loading-skeleton") || !advRel.children.length)) {
@@ -2678,7 +2678,7 @@ if (postBody) {
               }
 
               progressBar = document.createElement("div");
-              progressBar.id = "faridpurit-read-progress";
+              progressBar.id = "fit-read-progress";
               progressBar.className = "no-print";
               document.body.appendChild(progressBar);
 
@@ -2804,7 +2804,7 @@ document.addEventListener("keydown", function (e) {
                   showP.classList.remove("hidden"); hideP.classList.add("hidden");
                   if (showP === paneEditor && !editorLoaded) {
                       editorLoaded = true;
-                      const s = loadScript("/feeds/posts/summary/-/Admission?alt=json-in-script&max-results=4&callback=processEditorPosts");
+                      const s = loadScript("/feeds/posts/summary/-/" + encodeURIComponent("জনপ্রিয়") + "?alt=json-in-script&max-results=4&callback=processEditorPosts");
                       s.onerror = function () {
                           const el = document.getElementById("editor-posts-list");
                           if (el) el.innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:8px 0;">তথ্য লোড করতে সমস্যা হয়েছে।</p>';
@@ -2817,17 +2817,17 @@ document.addEventListener("keydown", function (e) {
 
           // Lazy Feeds (Viewport Triggered)
 loadCategorySections();
-          if (eduBox) {
-              if (window.__tepPreEdu && typeof window.__tepPreEdu.then === "function") {
-                  window.__tepPreEdu.then(function (data) {
-                      if (data && data.feed && data.feed.entry) window.processEduPosts(data);
-                      else loadScript("/feeds/posts/summary/-/Education?alt=json-in-script&max-results=8&callback=processEduPosts");
+          if (coursesBox) {
+              if (window.__fitPreCourses && typeof window.__fitPreCourses.then === "function") {
+                  window.__fitPreCourses.then(function (data) {
+                      if (data && data.feed && data.feed.entry) window.processCoursesPosts(data);
+                      else loadScript("/feeds/posts/summary/-/Courses?alt=json-in-script&max-results=8&callback=processCoursesPosts");
                   }).catch(function () {
-                      loadScript("/feeds/posts/summary/-/Education?alt=json-in-script&max-results=8&callback=processEduPosts");
+                      loadScript("/feeds/posts/summary/-/Courses?alt=json-in-script&max-results=8&callback=processCoursesPosts");
                   });
               } else {
-                  onVisible(eduBox, function () {
-                      loadScript("/feeds/posts/summary/-/Education?alt=json-in-script&max-results=8&callback=processEduPosts");
+                  onVisible(coursesBox, function () {
+                      loadScript("/feeds/posts/summary/-/Courses?alt=json-in-script&max-results=8&callback=processCoursesPosts");
                   }, "900px 0px");
               }
           }
@@ -2868,34 +2868,34 @@ loadCategorySections();
           }
 
           // Lazy Reader Reviews (SEO-Safe: Only Real Votes Get AggregateRating Schema)
-          const revW = document.getElementById("fitrr-widget");
+          const revW = document.getElementById("fitr-widget");
           onVisible(revW, function () {
               const pid = revW.getAttribute("data-post-id");
-              const sWrap = document.getElementById("fitrr-star-wrap");
-              const stars = revW.querySelectorAll(".fitrr-star-btn");
-              const aEl = document.getElementById("fitrr-avg-val");
-              const cEl = document.getElementById("fitrr-count-val");
-              const mEl = document.getElementById("fitrr-thanks-msg");
-              const cacheKey = "fitrr_voted_" + pid;
+              const sWrap = document.getElementById("fitr-star-wrap");
+              const stars = revW.querySelectorAll(".fitr-star-btn");
+              const aEl = document.getElementById("fitr-avg-val");
+              const cEl = document.getElementById("fitr-count-val");
+              const mEl = document.getElementById("fitr-thanks-msg");
+              const cacheKey = "fitr_voted_" + pid;
               let hasVoted = localStorage.getItem(cacheKey);
-              const cAvg = localStorage.getItem("fitrr_avg_" + pid) || "";
-              const cCnt = localStorage.getItem("fitrr_cnt_" + pid) || "";
+              const cAvg = localStorage.getItem("fitr_avg_" + pid) || "";
+              const cCnt = localStorage.getItem("fitr_cnt_" + pid) || "";
 
               if (cAvg && cCnt) {
                   aEl.innerText = cAvg;
                   cEl.innerText = cCnt;
-                  aEl.classList.remove("fitrr-shimmer");
-                  cEl.classList.remove("fitrr-shimmer");
+                  aEl.classList.remove("fitr-shimmer");
+                  cEl.classList.remove("fitr-shimmer");
               }
               function rS() { stars.forEach(function (s) { const ic = s.querySelector("i"); if (ic) { ic.classList.remove("fas"); ic.classList.add("far"); } }); }
 function fS(n) { rS(); for (let i = 0; i < n; i++) { const ic = stars[i].querySelector("i"); if (ic) { ic.classList.remove("far"); ic.classList.add("fas"); } } }
               function injectSchema(a, c) { return;
                   if (!a || !c || Number(c) <= 0) return;
-                  const old = document.getElementById("fitrr-schema");
+                  const old = document.getElementById("fitr-schema");
                   if (old) old.remove();
                   const sc = document.createElement("script");
                   sc.type = "application/ld+json";
-                  sc.id = "fitrr-schema";
+                  sc.id = "fitr-schema";
                   sc.text = JSON.stringify({
                       "@context": "https://schema.org/",
                       "@type": "CreativeWorkSeries",
@@ -2913,19 +2913,19 @@ function fS(n) { rS(); for (let i = 0; i < n; i++) { const ic = stars[i].querySe
               if (hasVoted) {
                   fS(parseInt(hasVoted, 10));
                   mEl.innerText = "You have already rated!";
-                  mEl.classList.add("fitrr-msg-show");
+                  mEl.classList.add("fitr-msg-show");
                   sWrap.style.pointerEvents = "none";
               }
               fetch(REVIEWS_API + "?action=get&postId=" + encodeURIComponent(pid))
                   .then(function (r) { return r.json(); })
                   .then(function (d) {
-                      aEl.classList.remove("fitrr-shimmer");
-                      cEl.classList.remove("fitrr-shimmer");
+                      aEl.classList.remove("fitr-shimmer");
+                      cEl.classList.remove("fitr-shimmer");
                       if (d.status === "success" && d.totalVotes > 0) {
                           aEl.innerText = d.avgRating;
                           cEl.innerText = d.totalVotes;
-                          localStorage.setItem("fitrr_avg_" + pid, d.avgRating);
-                          localStorage.setItem("fitrr_cnt_" + pid, d.totalVotes);
+                          localStorage.setItem("fitr_avg_" + pid, d.avgRating);
+                          localStorage.setItem("fitr_cnt_" + pid, d.totalVotes);
                           injectSchema(d.avgRating, d.totalVotes);
                       } else if (!cAvg) {
                           aEl.innerText = "—";
@@ -2933,8 +2933,8 @@ function fS(n) { rS(); for (let i = 0; i < n; i++) { const ic = stars[i].querySe
                       }
                   })
                   .catch(function () {
-                      aEl.classList.remove("fitrr-shimmer");
-                      cEl.classList.remove("fitrr-shimmer");
+                      aEl.classList.remove("fitr-shimmer");
+                      cEl.classList.remove("fitr-shimmer");
                       if (!cAvg) { aEl.innerText = "—"; cEl.innerText = "0"; }
                   });
 
@@ -2949,7 +2949,7 @@ st.addEventListener("blur", function () { if (!hasVoted) rS(); });
                       localStorage.setItem(cacheKey, v);
                       hasVoted = v;
                       fS(v);
-                      mEl.classList.add("fitrr-msg-show");
+                      mEl.classList.add("fitr-msg-show");
                       sWrap.style.pointerEvents = "none";
                       fetch(REVIEWS_API + "?action=vote&postId=" + encodeURIComponent(pid) + "&rating=" + v)
                           .then(function (r) { return r.json(); })
@@ -2957,8 +2957,8 @@ st.addEventListener("blur", function () { if (!hasVoted) rS(); });
                               if (d.status === "success" && d.totalVotes > 0) {
                                   aEl.innerText = d.avgRating;
                                   cEl.innerText = d.totalVotes;
-                                  localStorage.setItem("fitrr_avg_" + pid, d.avgRating);
-                                  localStorage.setItem("fitrr_cnt_" + pid, d.totalVotes);
+                                  localStorage.setItem("fitr_avg_" + pid, d.avgRating);
+                                  localStorage.setItem("fitr_cnt_" + pid, d.totalVotes);
                                   injectSchema(d.avgRating, d.totalVotes);
                               }
                           }).catch(function () {});
@@ -2969,13 +2969,13 @@ st.addEventListener("blur", function () { if (!hasVoted) rS(); });
           // Zero-Reflow Single RAF Scroll Handler
           const mainNav = document.getElementById("main-nav");
           const backToTopBtn = document.getElementById("back-to-top");
-          const funnyWidget = document.getElementById("funny-donate-widget");
-          const counterEl = document.getElementById("fdw-counter");
-          const tooltipEl = document.getElementById("fdw-tooltip");
-          let donatedAmount = parseFloat(localStorage.getItem("faridpurit_donated_usd")) || 0.0000;
-          if (counterEl) counterEl.innerText = "$" + donatedAmount.toFixed(4);
+          const admissionWidget = document.getElementById("fit-admission-widget");
+          const counterEl = document.getElementById("fit-adm-counter");
+          const tooltipEl = document.getElementById("fit-adm-tooltip");
+          let admissionScore = parseFloat(localStorage.getItem("faridpurit_admission_score")) || 0.0000;
+          if (counterEl) counterEl.innerText = "Open";
           let lastScrollTop = 0, scrollTicking = false, scrollTimeout, deductInterval;
-          const sadMessages = ["ডোনেশন কমে যাচ্ছে! 😭", "থামবেন না, ফান্ড মাইনাস হচ্ছে! 💔", "এতিমদের ব্যালেন্স কমছে! 🥺", "প্লিজ স্ক্রল করুন, টাকা কাটছে! 📉"];
+          const admissionMessages = ["ভর্তি চলছে! 🎓", "সিট সীমিত, আজই যোগাযোগ করুন! 📞", "কোর্স সম্পর্কে জানতে WhatsApp করুন! 💬", "ফ্রি কনসালটেন্সির জন্য মেসেজ দিন! ✨"];
 
           if (backToTopBtn) {
               backToTopBtn.addEventListener("click", function () {
@@ -3000,28 +3000,28 @@ st.addEventListener("blur", function () { if (!hasVoted) rS(); });
                   }
                   if (mainNav) mainNav.classList.toggle("shadow-nav-active", y > 100);
                   if (backToTopBtn) backToTopBtn.classList.toggle("show", y > 500);
-                  if (funnyWidget && counterEl && tooltipEl) {
+                  if (admissionWidget && counterEl && tooltipEl) {
                       clearInterval(deductInterval);
-                      funnyWidget.classList.remove("is-sad");
+                      admissionWidget.classList.remove("is-alert");
                       if (diff > 0) {
-                          donatedAmount += (diff / vh) * 0.0009;
-                          counterEl.innerText = "$" + donatedAmount.toFixed(4);
+                          admissionScore += (diff / vh) * 0.0009;
+                          counterEl.innerText = "Open";
                       }
                       clearTimeout(scrollTimeout);
                       scrollTimeout = setTimeout(function () {
-                          localStorage.setItem("faridpurit_donated_usd", donatedAmount.toFixed(4));
-                          tooltipEl.innerText = sadMessages[Math.floor(Math.random() * sadMessages.length)];
-                          funnyWidget.classList.add("is-sad");
+                          localStorage.setItem("faridpurit_admission_score", admissionScore.toFixed(4));
+                          tooltipEl.innerText = admissionMessages[Math.floor(Math.random() * admissionMessages.length)];
+                          admissionWidget.classList.add("is-alert");
                           let deductTicks = 0;
 deductInterval = setInterval(function () {
     if (document.hidden) return;
     deductTicks++;
-    if (donatedAmount > 0 && deductTicks <= 15) {
-        donatedAmount = Math.max(0, donatedAmount - 0.0005);
-        counterEl.innerText = "$" + donatedAmount.toFixed(4);
+    if (admissionScore > 0 && deductTicks <= 15) {
+        admissionScore = Math.max(0, admissionScore - 0.0005);
+        counterEl.innerText = "Open";
     } else {
         clearInterval(deductInterval);
-        localStorage.setItem("faridpurit_donated_usd", donatedAmount.toFixed(4));
+        localStorage.setItem("faridpurit_admission_score", admissionScore.toFixed(4));
     }
 }, 1000);
                       }, 1500);
