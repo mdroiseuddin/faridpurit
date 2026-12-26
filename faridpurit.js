@@ -1260,7 +1260,7 @@ html body .is-static-page .single-post-flex > aside {
       margin-bottom: 4px;
   }
 
-  /* Back to Top & Admission Widget (Compact) */
+  /* Back to Top & Funny Donate (Compact) */
   .back-to-top {
       position: fixed;
       bottom: 1.5rem;
@@ -1282,7 +1282,7 @@ html body .is-static-page .single-post-flex > aside {
   }
   .back-to-top:hover { background: var(--brand-accent, #1d4ed8); }
   .back-to-top.show { display: flex !important; opacity: 1; transform: translateY(0); }
-  #fit-admission-widget:hover { transform: scale(1.05); color: #fff; }
+  #funny-donate-widget:hover { transform: scale(1.05); color: #fff; }
   .fdw-icon { width: 44px !important; height: 44px !important; max-width: 44px !important; object-fit: contain; border-radius: 50%; margin-top: -22px; margin-left: -6px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4)); }
   .fdw-badge-3d { width: 32px !important; height: 32px !important; border-radius: 50%; background: linear-gradient(145deg, #fde047, #f59e0b); border: 2px solid #fff; display: flex; align-items: center; justify-content: center; margin-top: -12px; margin-left: -4px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); animation: fdwFloat 2.4s ease-in-out infinite; flex-shrink: 0; }
   .fdw-badge-3d svg { width: 17px !important; height: 17px !important; }
@@ -1296,8 +1296,8 @@ html body .is-static-page .single-post-flex > aside {
       transition: opacity 0.25s ease, transform 0.25s ease; transform: translateY(8px); pointer-events: none;
   }
   #fdw-tooltip::after { content: ""; position: absolute; top: 100%; left: 20px; border-width: 6px; border-style: solid; border-color: #dc2626 transparent transparent transparent; }
-  #fit-admission-widget.is-sad { background: linear-gradient(135deg, #ef4444, #b91c1c) !important; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4); animation: shake 0.5s ease-in-out; }
-  #fit-admission-widget.is-sad #fdw-tooltip { opacity: 1; visibility: visible; transform: translateY(0); }
+  #funny-donate-widget.is-sad { background: linear-gradient(135deg, #ef4444, #b91c1c) !important; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4); animation: shake 0.5s ease-in-out; }
+  #funny-donate-widget.is-sad #fdw-tooltip { opacity: 1; visibility: visible; transform: translateY(0); }
 
   /* Strictly Scoped Community Join Box (Never Touches Normal Post Links) */
   html body .community-join-wrapper {
@@ -1350,7 +1350,7 @@ html body .is-static-page .single-post-flex > aside {
 
   /* Mobile Floating Button Safe Offset (Above AdSense Anchor Ads) */
   @media (max-width: 767px) {
-      #fit-admission-widget {
+      #funny-donate-widget {
           bottom: 76px !important;
           left: 10px !important;
           transform: scale(0.88);
@@ -1372,7 +1372,7 @@ html body .is-static-page .single-post-flex > aside {
       // =========================================================================
       function esc(s) {
           return String(s || "").replace(/[&<>"']/g, function (c) {
-              return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "'" }[c];
+              return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
           });
       }
 
@@ -1704,7 +1704,7 @@ html body .is-static-page .single-post-flex > aside {
               : adCfg.image;
           const adHtml = heroAdSrc
               ? '<a class="fit-adslot fit-img-wrap" href="' + esc(safeUrl(adCfg.link)) + '" target="_blank" rel="sponsored noopener"><img src="' + esc(heroAdSrc) + '" alt="' + esc(adCfg.alt) + '" width="600" height="500" loading="lazy" decoding="async" class="fit-fade-img"/></a>'
-              : '<a class="fit-adslot" href="' + esc(safeUrl(adCfg.link)) + '" aria-label="' + esc(adCfg.alt) + '"><span class="fit-ad-ph"><b>বিজ্ঞাপন</b><span>300 × 250 — এখানে আপনার ভর্তি তথ্য</span></span></a>';
+              : '<a class="fit-adslot" href="' + esc(safeUrl(adCfg.link)) + '" aria-label="' + esc(adCfg.alt) + '"><span class="fit-ad-ph"><b>বিজ্ঞাপন</b><span>300 × 250 — এখানে আপনার বিজ্ঞাপন দিন</span></span></a>';
 
           function listHtml(arr) {
               return '<ul class="fit-tab-list">' + arr.map(function (p) {
@@ -1722,7 +1722,7 @@ html body .is-static-page .single-post-flex > aside {
               : '';
 
           const html = '' +
-              '<section class="fit-hero2 fit-hero2-live sk-reveal" aria-label="প্রধান আপডেট">' +
+              '<section class="fit-hero2 fit-hero2-live sk-reveal" aria-label="প্রধান খবর">' +
                 '<div class="fit-hero2-grid">' +
                   '<div class="fit-hero2-main">' +
                     '<div class="fit-hero2-top">' +
@@ -1746,14 +1746,14 @@ html body .is-static-page .single-post-flex > aside {
                   '</div>' +
                   '<aside class="fit-side"><div class="fit-side-inner">' +
                     adHtml +
-                    '<div class="fit-car" aria-label="সাম্প্রতিক আপডেট">' +
+                    '<div class="fit-car" aria-label="সাম্প্রতিক খবর">' +
                       '<div class="fit-car-track">' +
                         car.map(function (p) {
                             return '<div class="fit-car-slide"><a href="' + esc(safeUrl(p.u)) + '">' + heroPicTag(p.i640, p.t, 640, 400, false) + '<h3>' + esc(p.t) + '</h3></a></div>';
                         }).join("") +
                       '</div>' +
-                      '<button type="button" class="fit-car-btn fit-car-prev" aria-label="আগের আপডেট">‹</button>' +
-                      '<button type="button" class="fit-car-btn fit-car-next" aria-label="পরের আপডেট">›</button>' +
+                      '<button type="button" class="fit-car-btn fit-car-prev" aria-label="আগের খবর">‹</button>' +
+                      '<button type="button" class="fit-car-btn fit-car-next" aria-label="পরের খবর">›</button>' +
                       '<div class="fit-car-dots">' +
                         car.map(function (_, i) {
                             return '<button type="button" class="fit-car-dot' + (i ? "" : " on") + '" data-i="' + i + '" aria-label="স্লাইড ' + (i + 1) + '"></button>';
@@ -1763,7 +1763,7 @@ html body .is-static-page .single-post-flex > aside {
                     '<div class="fit-tabs">' +
                       '<div class="fit-tab-head">' +
                         '<button type="button" class="fit-tab-btn on" data-p="0">সর্বশেষ</button>' +
-                        '<button type="button" class="fit-tab-btn" data-p="1">Featured</button>' +
+                        '<button type="button" class="fit-tab-btn" data-p="1">এডিটর্স চয়েস</button>' +
                       '</div>' +
                       '<div class="fit-tab-pane on">' + listHtml(latest) + '</div>' +
                       '<div class="fit-tab-pane">' + listHtml(edList) + '</div>' +
@@ -1922,7 +1922,7 @@ html body .is-static-page .single-post-flex > aside {
 
           Promise.all([
     usePreFeed(window.__tepPreHero, "/feeds/posts/summary?alt=json&max-results=15"),
-    usePreFeed(window.__tepPreEditors, "/feeds/posts/summary/-/" + encodeURIComponent("Featured") + "?alt=json&max-results=7").catch(function () { return []; })
+    usePreFeed(window.__tepPreEditors, "/feeds/posts/summary/-/" + encodeURIComponent("এডিটর্স চয়েস") + "?alt=json&max-results=7").catch(function () { return []; })
 ]).then(function (res) {
               const posts = res[0] || [];
               const editors = res[1] || [];
@@ -2233,12 +2233,12 @@ let relBaseList = [], relFillDone = false;
 
       function loadCategorySections() {
     [
-        ["Graphics%20Design", "গ্রাফিক ডিজাইন", ["Graphics Design"], "Graphics%20Design", 4],
-        ["Video%20Editing", "ভিডিও এডিটিং", ["Video Editing"], "Video%20Editing", 4],
-        ["Web%20Design", "ওয়েব ডিজাইন", ["Web Design"], "Web%20Design", 4],
-        ["AI%20Tools", "AI টুলস", ["AI Tools"], "AI%20Tools", 4],
-        ["Facebook%20Marketing", "ফেসবুক মার্কেটিং", ["Facebook Marketing"], "Facebook%20Marketing", 4],
-        ["Job", "ক্যারিয়ার ও জব", ["Job"], "Job", 8]
+        ["জাতীয়", "এইচএসসি", ["HSC"], "HSC", 4],
+        ["খেলাধুলা", "স্পোর্টস", ["Sports"], "Sports", 4],
+        ["মতামত", "ইনফো", ["Info"], "Info", 4],
+        ["প্রযুক্তি", "টেক", ["Technology", "প্রযুক্তি"], "প্রযুক্তি", 4],
+        ["শিক্ষা", "চাকরির খবর", ["চাকরির খবর"], "চাকরির খবর", 4],
+        ["Job", "সরকারি চাকরি", ["সরকারি চাকরি"], "সরকারি চাকরি", 8]
     ].forEach(function (cfg) {
         const link = document.querySelector('.post-grid-container a[href="/search/label/' + cfg[0] + '"]');
         const section = link ? link.closest(".post-grid-container") : null;
@@ -2359,7 +2359,7 @@ function loadJobsSection() {
 
       let ga4Booted = false;
       function bootGA4() {
-          if (!GA4_ID || GA4_ID.indexOf("xxxxxx") !== -1 || ga4Booted) return;
+          if (ga4Booted) return;
           ga4Booted = true;
           if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
               loadScript("https://www.googletagmanager.com/gtag/js?id=" + GA4_ID);
@@ -2558,7 +2558,7 @@ function loadJobsSection() {
       // Launch Hero2 skeleton + fetch immediately (no wait for DOMContentLoaded)
       initHero2();
 
-      function initFaridpurIT() {
+      function initFaridpurit() {
           cleanupLegacyState();
           insertHeroSkeleton();
           bindImageSkeletons(document);
@@ -2821,13 +2821,13 @@ loadCategorySections();
               if (window.__tepPreEdu && typeof window.__tepPreEdu.then === "function") {
                   window.__tepPreEdu.then(function (data) {
                       if (data && data.feed && data.feed.entry) window.processEduPosts(data);
-                      else loadScript("/feeds/posts/summary/-/Digital%20Marketing?alt=json-in-script&max-results=8&callback=processEduPosts");
+                      else loadScript("/feeds/posts/summary/-/Education?alt=json-in-script&max-results=8&callback=processEduPosts");
                   }).catch(function () {
-                      loadScript("/feeds/posts/summary/-/Digital%20Marketing?alt=json-in-script&max-results=8&callback=processEduPosts");
+                      loadScript("/feeds/posts/summary/-/Education?alt=json-in-script&max-results=8&callback=processEduPosts");
                   });
               } else {
                   onVisible(eduBox, function () {
-                      loadScript("/feeds/posts/summary/-/Digital%20Marketing?alt=json-in-script&max-results=8&callback=processEduPosts");
+                      loadScript("/feeds/posts/summary/-/Education?alt=json-in-script&max-results=8&callback=processEduPosts");
                   }, "900px 0px");
               }
           }
@@ -2916,7 +2916,7 @@ function fS(n) { rS(); for (let i = 0; i < n; i++) { const ic = stars[i].querySe
                   mEl.classList.add("fitrr-msg-show");
                   sWrap.style.pointerEvents = "none";
               }
-              (REVIEWS_API && REVIEWS_API !== "xxxxxx" ? fetch(REVIEWS_API + "?action=get&postId=" + encodeURIComponent(pid)) : Promise.reject(new Error("reviews api xxxxxx")))
+              fetch(REVIEWS_API + "?action=get&postId=" + encodeURIComponent(pid))
                   .then(function (r) { return r.json(); })
                   .then(function (d) {
                       aEl.classList.remove("fitrr-shimmer");
@@ -2951,7 +2951,7 @@ st.addEventListener("blur", function () { if (!hasVoted) rS(); });
                       fS(v);
                       mEl.classList.add("fitrr-msg-show");
                       sWrap.style.pointerEvents = "none";
-                      (REVIEWS_API && REVIEWS_API !== "xxxxxx" ? fetch(REVIEWS_API + "?action=vote&postId=" + encodeURIComponent(pid) + "&rating=" + v) : Promise.reject(new Error("reviews api xxxxxx")))
+                      fetch(REVIEWS_API + "?action=vote&postId=" + encodeURIComponent(pid) + "&rating=" + v)
                           .then(function (r) { return r.json(); })
                           .then(function (d) {
                               if (d.status === "success" && d.totalVotes > 0) {
@@ -2969,13 +2969,13 @@ st.addEventListener("blur", function () { if (!hasVoted) rS(); });
           // Zero-Reflow Single RAF Scroll Handler
           const mainNav = document.getElementById("main-nav");
           const backToTopBtn = document.getElementById("back-to-top");
-          const funnyWidget = document.getElementById("fit-admission-widget");
+          const funnyWidget = document.getElementById("funny-donate-widget");
           const counterEl = document.getElementById("fdw-counter");
           const tooltipEl = document.getElementById("fdw-tooltip");
-          let widgetAmount = parseFloat(localStorage.getItem("faridpurit_widget_usd")) || 0.0000;
-          if (counterEl) counterEl.innerText = "$" + widgetAmount.toFixed(4);
+          let donatedAmount = parseFloat(localStorage.getItem("faridpurit_donated_usd")) || 0.0000;
+          if (counterEl) counterEl.innerText = "$" + donatedAmount.toFixed(4);
           let lastScrollTop = 0, scrollTicking = false, scrollTimeout, deductInterval;
-          const sadMessages = ["ভর্তি চলছে! আসন কমে যাচ্ছে! 😭", "থামবেন না, সিট মিস হয়ে যাবে! 💔", "আজই WhatsApp করুন! 🥺", "স্ক্রল করুন, অফার শেষ হওয়ার আগেই! 📉"];
+          const sadMessages = ["ডোনেশন কমে যাচ্ছে! 😭", "থামবেন না, ফান্ড মাইনাস হচ্ছে! 💔", "এতিমদের ব্যালেন্স কমছে! 🥺", "প্লিজ স্ক্রল করুন, টাকা কাটছে! 📉"];
 
           if (backToTopBtn) {
               backToTopBtn.addEventListener("click", function () {
@@ -3004,24 +3004,24 @@ st.addEventListener("blur", function () { if (!hasVoted) rS(); });
                       clearInterval(deductInterval);
                       funnyWidget.classList.remove("is-sad");
                       if (diff > 0) {
-                          widgetAmount += (diff / vh) * 0.0009;
-                          counterEl.innerText = "$" + widgetAmount.toFixed(4);
+                          donatedAmount += (diff / vh) * 0.0009;
+                          counterEl.innerText = "$" + donatedAmount.toFixed(4);
                       }
                       clearTimeout(scrollTimeout);
                       scrollTimeout = setTimeout(function () {
-                          localStorage.setItem("faridpurit_widget_usd", widgetAmount.toFixed(4));
+                          localStorage.setItem("faridpurit_donated_usd", donatedAmount.toFixed(4));
                           tooltipEl.innerText = sadMessages[Math.floor(Math.random() * sadMessages.length)];
                           funnyWidget.classList.add("is-sad");
                           let deductTicks = 0;
 deductInterval = setInterval(function () {
     if (document.hidden) return;
     deductTicks++;
-    if (widgetAmount > 0 && deductTicks <= 15) {
-        widgetAmount = Math.max(0, widgetAmount - 0.0005);
-        counterEl.innerText = "$" + widgetAmount.toFixed(4);
+    if (donatedAmount > 0 && deductTicks <= 15) {
+        donatedAmount = Math.max(0, donatedAmount - 0.0005);
+        counterEl.innerText = "$" + donatedAmount.toFixed(4);
     } else {
         clearInterval(deductInterval);
-        localStorage.setItem("faridpurit_widget_usd", widgetAmount.toFixed(4));
+        localStorage.setItem("faridpurit_donated_usd", donatedAmount.toFixed(4));
     }
 }, 1000);
                       }, 1500);
@@ -3032,8 +3032,8 @@ deductInterval = setInterval(function () {
       }
 
       if (document.readyState === "loading") {
-          document.addEventListener("DOMContentLoaded", initFaridpurIT);
+          document.addEventListener("DOMContentLoaded", initFaridpurit);
       } else {
-          initFaridpurIT();
+          initFaridpurit();
       }
   })();
